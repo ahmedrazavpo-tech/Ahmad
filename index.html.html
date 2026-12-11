@@ -4004,6 +4004,97 @@ section, main, footer, nav, header, .hero, .stage {
   #portfolioShowcase .card-image > img { height:100%; width:58%; }
   #portfolioShowcase .image-badge { left:20px; bottom:18px !important; }
 }
+
+/* project cards open their detail page */
+#portfolioShowcase .visual-card[data-project] { cursor:pointer; }
+#portfolioShowcase .visual-card[data-project]:focus-visible { outline:2px solid #8B5CF6; outline-offset:4px; }
+
+/* =========================================================
+   "CLICK NOW" button on project cards
+========================================================= */
+#portfolioShowcase .pp-open { position:absolute; z-index:6; right:18px; bottom:20px; pointer-events:auto !important; cursor:pointer;
+  display:inline-flex; align-items:center; gap:8px; border:0; border-radius:999px; padding:11px 18px;
+  background:linear-gradient(135deg,#f2a38b,#e8825f); color:#16140f; font:700 13px/1 'Rajdhani',Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase;
+  box-shadow:0 10px 26px rgba(232,130,95,.45); transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; animation:ppPulse 2.4s infinite; }
+#portfolioShowcase .pp-open span { display:inline-block; transition:transform .3s; font-size:15px; }
+#portfolioShowcase .pp-open:hover { transform:translateY(-3px) scale(1.06); box-shadow:0 16px 34px rgba(232,130,95,.65); }
+#portfolioShowcase .pp-open:hover span { transform:translate(3px,-3px); }
+@keyframes ppPulse { 0%{box-shadow:0 10px 26px rgba(232,130,95,.45),0 0 0 0 rgba(242,163,139,.55)} 70%,100%{box-shadow:0 10px 26px rgba(232,130,95,.45),0 0 0 16px rgba(242,163,139,0)} }
+@media (max-width:767px){ #portfolioShowcase .pp-open { right:14px; bottom:16px; padding:10px 15px; font-size:12px; } }
+
+/* =========================================================
+   PROJECT PAGE (full-screen page that opens over the portfolio)
+========================================================= */
+html.pp-lock, html.pp-lock body { overflow:hidden !important; }
+#projectPage { position:fixed; inset:0; z-index:100000; background:#05040a; color:#fff; visibility:hidden; pointer-events:none; font-family:'Rajdhani',Arial,sans-serif; }
+#projectPage.open { visibility:visible; pointer-events:auto; }
+#projectPage *{ box-sizing:border-box; }
+.pp-scroll { position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scroll-behavior:auto;
+  background:radial-gradient(900px 520px at 12% -5%,rgba(139,92,246,.24),transparent 60%),radial-gradient(700px 500px at 100% 45%,rgba(242,163,139,.10),transparent 60%),#05040a; }
+.pp-bar { position:absolute; z-index:5; inset:0 0 auto 0; display:flex; align-items:center; justify-content:space-between; padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 14px; background:linear-gradient(#05040a 35%,rgba(5,4,10,0)); pointer-events:none; }
+.pp-bar > * { pointer-events:auto; }
+.pp-back { display:inline-flex; gap:10px; align-items:center; font:700 13px/1 'Rajdhani',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; padding:11px 18px; border:1px solid rgba(139,92,246,.55); border-radius:999px; background:rgba(139,92,246,.12); cursor:pointer; transition:.3s; }
+.pp-back:hover { background:#8B5CF6; box-shadow:0 0 26px rgba(139,92,246,.65); }
+.pp-brand { font-family:'Orbitron',monospace; font-size:13px; letter-spacing:.22em; color:#8B5CF6; font-weight:800; }
+
+.pp-hero { min-height:100svh; display:flex; flex-direction:column; justify-content:center; max-width:1100px; margin:0 auto; padding:120px clamp(20px,5vw,56px) 60px; }
+.pp-kicker { display:flex; gap:14px; align-items:center; color:#a98b5c; font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:14px; }
+.pp-kicker b { font-family:'Orbitron',monospace; font-size:15px; color:#f2a38b; }
+.pp-hero h1 { font-size:clamp(46px,9vw,118px); line-height:.95; letter-spacing:-.045em; font-weight:700; margin:18px 0 26px; }
+.pp-hero h1 i { font-style:normal; color:#f2a38b; }
+.pp-desc { font-size:clamp(18px,2vw,23px); line-height:1.6; color:#cfc9dd; max-width:760px; }
+.pp-desc + .pp-desc { margin-top:14px; color:#a79fbd; }
+.pp-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
+.pp-tags span { border:1px solid #d6c7a8; color:#e9dcc0; border-radius:999px; padding:7px 15px; font-size:13px; font-weight:600; letter-spacing:.06em; }
+.pp-tags span.type { background:#fbf8f3; color:#16140f; border-color:#fbf8f3; }
+.pp-cue { margin-top:56px; display:flex; align-items:center; gap:12px; color:#8d85a6; letter-spacing:.2em; font-size:12px; text-transform:uppercase; }
+.pp-cue::before { content:""; width:22px; height:36px; border:2px solid #8B5CF6; border-radius:14px; background:linear-gradient(#8B5CF6,#8B5CF6) 50% 8px/3px 8px no-repeat; animation:ppCue 1.6s infinite; }
+@keyframes ppCue { 50%{ background-position:50% 18px; } }
+.pp-rv { opacity:0; transform:translateY(40px); }
+#projectPage.run .pp-rv { animation:ppRv 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay:calc(var(--d,0) * 110ms + 380ms); }
+@keyframes ppRv { to { opacity:1; transform:none; } }
+
+/* ---- the rotating ring ---- */
+.pp-track { height:560vh; position:relative; --w:290px; --h:390px; --R:520px; }
+@media (max-width:899px){ .pp-track { --w:210px; --h:285px; --R:375px; } }
+@media (max-width:560px){ .pp-track { --w:150px; --h:212px; --R:268px; } }
+.pp-stage { position:sticky; top:0; height:100svh; overflow:hidden; perspective:1500px; perspective-origin:50% 38%; display:grid; place-items:center; cursor:grab; touch-action:pan-y; }
+.pp-stage.drag { cursor:grabbing; }
+.pp-stage h2 { position:absolute; top:calc(86px + env(safe-area-inset-top,0px)); left:0; right:0; text-align:center; font-family:'Orbitron',monospace; font-size:clamp(13px,1.6vw,17px); letter-spacing:.3em; color:#9b8fc0; text-transform:uppercase; font-weight:600; margin:0; }
+.pp-world { position:relative; width:var(--w); height:var(--h); transform-style:preserve-3d; margin-top:-30px;
+  transform:rotateX(calc(-7deg + var(--tx,0deg))) rotateY(var(--ty,0deg)); }
+.pp-ring { position:absolute; inset:0; transform-style:preserve-3d; transform:translateZ(calc(var(--R) * -1)) rotateY(var(--ry,0deg)); }
+/* turntable floor: glow + ring line, lying flat under the cards */
+.pp-floor { position:absolute; left:50%; top:calc(var(--h) + 26px); width:calc(var(--R) * 2.5); height:calc(var(--R) * 2.5); margin:calc(var(--R) * -1.25) 0 0 calc(var(--R) * -1.25);
+  transform:translateZ(calc(var(--R) * -1)) rotateX(90deg); border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(139,92,246,.34) 0%,rgba(139,92,246,.12) 38%,transparent 66%); }
+.pp-floor::before, .pp-floor::after { content:""; position:absolute; border-radius:50%; border:1px solid rgba(167,139,250,.35); }
+.pp-floor::before { inset:20%; }
+.pp-floor::after  { inset:31%; border-style:dashed; border-color:rgba(242,163,139,.28); }
+.pp-it { position:absolute; inset:0; transform:rotateY(calc(var(--i) * 36deg)) translateZ(calc(var(--R) + var(--lift,0px))); border-radius:22px; background:#fbf8f3; padding:6px; cursor:zoom-in;
+  box-shadow:0 30px 60px rgba(0,0,0,.55); -webkit-box-reflect:below 10px linear-gradient(transparent 62%,rgba(255,255,255,.22)); will-change:transform,opacity,filter; }
+.pp-it img { width:100%; height:100%; object-fit:cover; border-radius:17px; display:block; background:#2a2540; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.pp-it::after { /* moving light sheen */ content:""; position:absolute; inset:6px; border-radius:17px; pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.34) 50%,transparent 70%); background-size:260% 100%; background-position:var(--sheen,150%) 0; mix-blend-mode:soft-light; }
+.pp-it.front { box-shadow:0 0 0 2px #8B5CF6,0 0 60px rgba(139,92,246,.6),0 40px 70px rgba(0,0,0,.65); }
+.pp-hud { position:absolute; bottom:calc(30px + env(safe-area-inset-bottom,0px)); left:0; right:0; text-align:center; pointer-events:none; }
+.pp-count { font-family:'Orbitron',monospace; font-size:clamp(26px,4vw,40px); font-weight:800; }
+.pp-count small { font-size:.5em; color:#8d85a6; font-weight:600; }
+.pp-prog { width:min(260px,60vw); height:3px; border-radius:3px; background:rgba(255,255,255,.12); margin:12px auto 0; overflow:hidden; }
+.pp-prog i { display:block; height:100%; width:0; background:linear-gradient(90deg,#8B5CF6,#f2a38b); }
+.pp-hint { margin-top:10px; font-size:12px; letter-spacing:.2em; color:#8d85a6; text-transform:uppercase; }
+
+.pp-nav { max-width:1100px; margin:0 auto; padding:90px clamp(20px,5vw,56px) 80px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.pp-nav button { all:unset; box-sizing:border-box; cursor:pointer; display:block; border:1px solid rgba(139,92,246,.3); border-radius:20px; padding:22px 24px; background:rgba(255,255,255,.03); transition:.3s; }
+.pp-nav button:hover { border-color:#8B5CF6; box-shadow:0 0 30px rgba(139,92,246,.35); transform:translateY(-4px); }
+.pp-nav small { display:block; color:#a98b5c; letter-spacing:.2em; text-transform:uppercase; font-size:12px; font-weight:700; margin-bottom:6px; }
+.pp-nav span { font-size:clamp(20px,2.6vw,28px); font-weight:700; letter-spacing:-.02em; }
+.pp-nav .nx { text-align:right; }
+@media (max-width:560px){ .pp-nav { grid-template-columns:1fr; } .pp-nav .nx { text-align:left; } }
+.pp-lb { position:absolute; inset:0; z-index:9; background:rgba(3,2,8,.93); display:none; place-items:center; padding:24px; cursor:zoom-out; }
+.pp-lb.on { display:grid; }
+.pp-lb img { max-width:min(92vw,900px); max-height:86vh; border-radius:18px; box-shadow:0 0 60px rgba(139,92,246,.4); }
+@media (prefers-reduced-motion:reduce){ .pp-rv{ opacity:1; transform:none; } #projectPage.run .pp-rv{ animation:none; } .pp-open{ animation:none !important; } }
 </style>
 </head>
 <body>
@@ -4531,7 +4622,7 @@ section, main, footer, nav, header, .hero, .stage {
 
       <div class="card-world">
 
-        <article class="visual-card active">
+        <article data-project="1" tabindex="0" role="link" aria-label="Open project 1" class="visual-card active">
           <div class="card-layout blue">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">01</b></div>
@@ -4547,11 +4638,12 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-brand/900/600" alt="Brand Identity project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-brand/900/600" alt=""></span>
               <div class="image-badge">Case Study</div>
+              <button type="button" class="pp-open" data-open="1" aria-label="Open project 1: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
 
-        <article class="visual-card">
+        <article data-project="2" tabindex="0" role="link" aria-label="Open project 2" class="visual-card">
           <div class="card-layout light">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">02</b></div>
@@ -4567,11 +4659,12 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-web/900/600" alt="Website Hero project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-web/900/600" alt=""></span>
               <div class="image-badge">Web Design</div>
+              <button type="button" class="pp-open" data-open="2" aria-label="Open project 2: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
 
-        <article class="visual-card">
+        <article data-project="3" tabindex="0" role="link" aria-label="Open project 3" class="visual-card">
           <div class="card-layout">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">03</b></div>
@@ -4587,11 +4680,12 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-social/900/600" alt="Social Campaign project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-social/900/600" alt=""></span>
               <div class="image-badge">Social Ads</div>
+              <button type="button" class="pp-open" data-open="3" aria-label="Open project 3: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
 
-        <article class="visual-card">
+        <article data-project="4" tabindex="0" role="link" aria-label="Open project 4" class="visual-card">
           <div class="card-layout orange">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">04</b></div>
@@ -4607,11 +4701,12 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-product/900/600" alt="Product Visual project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-product/900/600" alt=""></span>
               <div class="image-badge">Product Shot</div>
+              <button type="button" class="pp-open" data-open="4" aria-label="Open project 4: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
 
-        <article class="visual-card">
+        <article data-project="5" tabindex="0" role="link" aria-label="Open project 5" class="visual-card">
           <div class="card-layout blue">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">05</b></div>
@@ -4627,11 +4722,12 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-email/900/600" alt="Email Design project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-email/900/600" alt=""></span>
               <div class="image-badge">Email Design</div>
+              <button type="button" class="pp-open" data-open="5" aria-label="Open project 5: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
 
-        <article class="visual-card">
+        <article data-project="6" tabindex="0" role="link" aria-label="Open project 6" class="visual-card">
           <div class="card-layout light">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">06</b></div>
@@ -4647,11 +4743,12 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-thumbnail/900/600" alt="Thumbnail project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-thumbnail/900/600" alt=""></span>
               <div class="image-badge">Thumbnail</div>
+              <button type="button" class="pp-open" data-open="6" aria-label="Open project 6: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
 
-        <article class="visual-card">
+        <article data-project="7" tabindex="0" role="link" aria-label="Open project 7" class="visual-card">
           <div class="card-layout">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">07</b></div>
@@ -4667,11 +4764,12 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-motion/900/600" alt="Motion UI project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-motion/900/600" alt=""></span>
               <div class="image-badge">Motion UI</div>
+              <button type="button" class="pp-open" data-open="7" aria-label="Open project 7: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
 
-        <article class="visual-card">
+        <article data-project="8" tabindex="0" role="link" aria-label="Open project 8" class="visual-card">
           <div class="card-layout blue">
             <div class="card-copy">
               <div class="card-number"><span class="cn-sub">Featured Projects</span><b class="cn-num">08</b></div>
@@ -4687,6 +4785,7 @@ section, main, footer, nav, header, .hero, .stage {
               <img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-event/900/600" alt="Event Design project">
               <span class="card-dot" aria-hidden="true"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/portfolio-event/900/600" alt=""></span>
               <div class="image-badge">Event Design</div>
+              <button type="button" class="pp-open" data-open="8" aria-label="Open project 8: Click now">Click Now <span>↗</span></button>
             </div>
           </div>
         </article>
@@ -5829,7 +5928,160 @@ requestAnimationFrame(frame);
 
   cards.forEach(c => io.observe(c));
 })();
+
+
+/* =========================================================
+   PROJECT PAGE — open / close / rotating gallery
+========================================================= */
+document.addEventListener('DOMContentLoaded', function () {
+  const P = [{"n": 1, "title": "Brand Identity System", "short": "Testing card for a premium brand identity project with clean visual direction and modern assets.", "long": "A complete visual identity built from the ground up: logo exploration, colour system, typography and ready-to-use brand assets. The goal was a clean, memorable look that stays consistent from business cards to billboards.", "badge": "Case Study", "tags": ["Branding", "Identity", "Design"]}, {"n": 2, "title": "Website Hero Design", "short": "Sample website hero layout with a strong first screen, clear spacing and professional UI flow.", "long": "A website hero designed to win the first three seconds. Strong hierarchy, generous spacing and a clear call to action guide the visitor straight into the story, on both desktop and mobile.", "badge": "Web Design", "tags": ["Website", "UI Design", "Hero"]}, {"n": 3, "title": "Social Campaign", "short": "Test campaign card for paid ads and social media visuals with bold composition and fast attention.", "long": "A paid-social campaign made of bold, scroll-stopping creatives. Each visual keeps one clear message, high contrast and platform-ready sizing so the set feels like one family across every feed.", "badge": "Social Ads", "tags": ["Social", "Campaign", "Ads"]}, {"n": 4, "title": "Product Visual Concept", "short": "Testing a commercial visual card for product artwork, cinematic lighting and launch graphics.", "long": "Product artwork with cinematic lighting and launch-ready graphics. Every frame is composed to make the product the hero, with colour and shadow doing the storytelling.", "badge": "Product Shot", "tags": ["Product", "Visual", "Marketing"]}, {"n": 5, "title": "Email Creative Design", "short": "Sample ecommerce email card focused on quick product visibility and premium promotional design.", "long": "Ecommerce email creatives focused on quick product visibility. Clear sections, premium promotional styling and tap-friendly buttons make the offer readable in seconds on any inbox.", "badge": "Email Design", "tags": ["Email", "Ecommerce", "Creative"]}, {"n": 6, "title": "YouTube Thumbnail Set", "short": "Testing thumbnail card with bold framing, clear contrast and strong scroll-stopping layout.", "long": "A YouTube thumbnail set built for clicks: strong framing, expressive faces and punchy contrast. Each design reads clearly even at the smallest thumbnail size.", "badge": "Thumbnail", "tags": ["YouTube", "Thumbnail", "Creative"]}, {"n": 7, "title": "Motion Web Section", "short": "Sample interactive card for HTML, CSS and JavaScript animation inside a portfolio website.", "long": "An interactive web section brought to life with HTML, CSS and JavaScript. Smooth motion, scroll-driven effects and responsive layouts show how animation can guide attention without slowing the page.", "badge": "Motion UI", "tags": ["HTML", "CSS", "JavaScript"]}, {"n": 8, "title": "Event Post Design", "short": "Testing event creative card with clean layout, strong message hierarchy and premium presentation.", "long": "Event posts with a clear message hierarchy and a polished, premium finish. Date, place and theme are readable at a glance, while the artwork sets the mood for the event.", "badge": "Event Design", "tags": ["Event", "Post", "Layout"]}];
+  const N = 10, STEP = 360 / N;
+  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
+  const page = $('projectPage'), sc = $('ppScroll'), track = $('ppTrack'), stage = $('ppStage'),
+        world = $('ppWorld'), ring = $('ppRing'), lb = $('ppLb');
+  let cur = 0, isOpen = false, items = [], ang = 0, vel = 0, lastFocus = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function render(n) {
+    cur = n; const pr = P[n - 1];
+    document.title = pr.title + ' | Ahmad Raza Subhani';
+    $('ppNum').textContent = pad(n);
+    $('ppTitle').innerHTML = pr.title + '<i>.</i>';
+    $('ppD1').textContent = pr.short; $('ppD2').textContent = pr.long;
+    $('ppTags').innerHTML = '<span class="type">' + pr.badge + '</span>' + pr.tags.map(t => '<span>' + t + '</span>').join('');
+    const pv = P[(n + P.length - 2) % P.length], nx = P[n % P.length];
+    $('ppNav').innerHTML = '<button data-go="' + pv.n + '"><small>← Previous</small><span>' + pv.title + '</span></button>' +
+                           '<button class="nx" data-go="' + nx.n + '"><small>Next →</small><span>' + nx.title + '</span></button>';
+    ring.innerHTML = ''; items = [];
+    for (let i = 0; i < N; i++) {                      // 10 images per project
+      const d = document.createElement('div'); d.className = 'pp-it'; d.style.setProperty('--i', i);
+      const img = new Image(); img.decoding = 'async'; img.draggable = false;
+      img.src = 'https://picsum.photos/seed/ahmad-p' + n + '-' + (i + 1) + '/700/940'; img.alt = pr.title + ' image ' + (i + 1);
+      d.appendChild(img); ring.appendChild(d); items.push(d);
+      d.addEventListener('click', () => { if (moved > 6) return; lb.querySelector('img').src = img.src.replace('/700/940', '/1200/1600'); lb.classList.add('on'); });
+    }
+    sc.scrollTop = 0; ang = 0; vel = 0;
+    page.classList.remove('run'); void page.offsetWidth; page.classList.add('run');
+  }
+
+  /* ---------- page transition: circle grows from the clicked point ---------- */
+  function reveal(x, y, opening, done) {
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
+    if (reduce || !page.animate) { done && done(); return; }
+    const a = [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`];
+    page.animate({ clipPath: opening ? a : a.slice().reverse() }, { duration: opening ? 900 : 650, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'both' })
+        .finished.then(() => { done && done(); }).catch(() => { done && done(); });
+  }
+  function open(n, x, y, push) {
+    if (isOpen) return; isOpen = true; lastFocus = document.activeElement;
+    render(n);
+    page.classList.add('open'); page.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('pp-lock');
+    reveal(x, y, true, () => { page.getAnimations().forEach(a => a.cancel()); });
+    if (push !== false) history.pushState({ pp: n }, '', '#project-' + n);
+    $('ppBack').focus({ preventScroll: true });
+    loop();
+  }
+  function close(fromPop) {
+    if (!isOpen) return; isOpen = false; lb.classList.remove('on');
+    const card = document.querySelector('.visual-card[data-project="' + cur + '"]'), b = card && card.getBoundingClientRect();
+    const x = b ? b.left + b.width / 2 : innerWidth / 2, y = b ? Math.min(Math.max(b.top + b.height / 2, 0), innerHeight) : innerHeight / 2;
+    reveal(x, y, false, () => {
+      page.classList.remove('open'); page.setAttribute('aria-hidden', 'true'); page.getAnimations().forEach(a => a.cancel());
+      document.documentElement.classList.remove('pp-lock'); document.title = 'Ahmad Raza Subhani | Portfolio';
+      lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+    });
+    if (!fromPop && location.hash.indexOf('#project-') === 0) history.back();
+  }
+  function swap(n) {                                  // previous / next project, without leaving the page
+    page.animate({ opacity: [1, 0] }, { duration: 220, fill: 'forwards' }).finished.then(() => {
+      render(n); history.replaceState({ pp: n }, '', '#project-' + n);
+      page.animate({ opacity: [0, 1] }, { duration: 380, fill: 'forwards' }).finished.then(() => page.getAnimations().forEach(a => a.cancel()));
+    });
+  }
+
+  /* ---------- triggers: Click Now button, or anywhere on the card ---------- */
+  document.querySelectorAll('#portfolioShowcase .visual-card[data-project]').forEach(card => {
+    const go = e => {
+      const r = (e.currentTarget.querySelector('.pp-open') || card).getBoundingClientRect();
+      const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
+      open(+card.dataset.project, x, y);
+    };
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+  });
+  $('ppBack').addEventListener('click', () => close(false));
+  $('ppNav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) swap(+b.dataset.go); });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) { lb.classList.contains('on') ? lb.classList.remove('on') : close(false); } });
+  addEventListener('popstate', () => { if (isOpen && location.hash.indexOf('#project-') !== 0) close(true); });
+
+  /* ---------- drag to rotate (drives the scroll position) + mouse parallax ---------- */
+  let dragging = false, sx = 0, ss = 0, moved = 0, tx = 0, ty = 0, ttx = 0, tty = 0;
+  stage.addEventListener('pointerdown', e => { dragging = true; moved = 0; sx = e.clientX; ss = sc.scrollTop; stage.classList.add('drag'); });
+  addEventListener('pointermove', e => {
+    if (!isOpen) return;
+    if (dragging) { const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); sc.scrollTop = ss - dx * 2.4; }
+    ttx = ((e.clientY / innerHeight) - .5) * -5; tty = ((e.clientX / innerWidth) - .5) * 7;
+  });
+  addEventListener('pointerup', () => { dragging = false; stage.classList.remove('drag'); setTimeout(() => moved = 0, 30); });
+
+  /* ---------- animation loop: spring-damped rotation, depth, light ---------- */
+  function loop() {
+    if (!isOpen) return;
+    const max = track.offsetHeight - sc.clientHeight;
+    const p = Math.min(1, Math.max(0, (sc.scrollTop - track.offsetTop) / max));
+    const target = p * STEP * (N - 1);
+    vel += (target - ang) * 0.055; vel *= 0.8; ang += vel;          // slight inertia + soft settle
+    tx += (ttx - tx) * 0.06; ty += (tty - ty) * 0.06;
+    ring.style.setProperty('--ry', (-ang) + 'deg');
+    world.style.setProperty('--tx', tx + 'deg'); world.style.setProperty('--ty', ty + 'deg');
+    let front = 0;
+    for (let i = 0; i < N; i++) {
+      const d = ((i * STEP - ang) % 360 + 540) % 360 - 180, k = (Math.cos(d * Math.PI / 180) + 1) / 2, el = items[i];
+      el.style.opacity = (0.2 + 0.8 * Math.pow(k, 1.5)).toFixed(3);
+      el.style.filter = 'blur(' + ((1 - k) * 2.4).toFixed(2) + 'px) brightness(' + (0.55 + 0.45 * k).toFixed(2) + ')';   // depth of field
+      el.style.setProperty('--lift', (46 * Math.pow(k, 8)).toFixed(1) + 'px');                                              // front card steps forward
+      el.style.setProperty('--sheen', (150 - (d + 180) / 360 * 300).toFixed(0) + '%');                                      // light sweeps across
+      const f = Math.abs(d) < STEP / 2; if (f) front = i; el.classList.toggle('front', f);
+    }
+    $('ppCur').textContent = pad(front + 1);
+    $('ppBar').style.width = (ang / (STEP * (N - 1)) * 100).toFixed(1) + '%';
+    requestAnimationFrame(loop);
+  }
+});
 </script>
 
+
+<!-- ===== PROJECT PAGE ===== -->
+<div id="projectPage" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
+  <div class="pp-bar">
+    <button class="pp-back" id="ppBack" type="button">← Back to Projects</button>
+    <span class="pp-brand">AHMAD SUBHANI</span>
+  </div>
+  <div class="pp-scroll" id="ppScroll">
+    <section class="pp-hero">
+      <div class="pp-kicker pp-rv" style="--d:0"><b id="ppNum">01</b> Featured Projects</div>
+      <h1 class="pp-rv" style="--d:1" id="ppTitle"></h1>
+      <p class="pp-desc pp-rv" style="--d:2" id="ppD1"></p>
+      <p class="pp-desc pp-rv" style="--d:3" id="ppD2"></p>
+      <div class="pp-tags pp-rv" style="--d:4" id="ppTags"></div>
+      <div class="pp-cue pp-rv" style="--d:5">Scroll to explore</div>
+    </section>
+    <section class="pp-track" id="ppTrack">
+      <div class="pp-stage" id="ppStage">
+        <h2>Project gallery</h2>
+        <div class="pp-world" id="ppWorld"><div class="pp-floor"></div><div class="pp-ring" id="ppRing"></div></div>
+        <div class="pp-hud">
+          <div class="pp-count"><span id="ppCur">01</span> <small>/ 10</small></div>
+          <div class="pp-prog"><i id="ppBar"></i></div>
+          <div class="pp-hint">Scroll or drag to rotate · tap to view</div>
+        </div>
+      </div>
+    </section>
+    <nav class="pp-nav" id="ppNav"></nav>
+  </div>
+  <div class="pp-lb" id="ppLb"><img alt=""></div>
+</div>
 </body>
 </html>
